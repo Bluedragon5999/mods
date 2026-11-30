@@ -5,7 +5,7 @@ Welcome to the official mod repository for our private Minecraft server! Instead
 ![Minecraft Version](https://img.shields.io/badge/Minecraft-1.21.1-brightgreen)
 ![Mod Loader](https://img.shields.io/badge/Loader-NeoForge-orange)
 ![Mod Count](https://img.shields.io/badge/Mods-80%20Active-blue)
-![Status](https://img.shields.io/badge/Server%20Status-Down-failed)
+![Status](https://img.shields.io/badge/Server%20Status-Down-red)
 
 ---
 
