@@ -1,4 +1,4 @@
-# ⛏️ Server Modpack Sync — Minecraft 1.21.1 (NeoForge)
+# ⛏️ Idiots Unchained Modpack Sync — Minecraft 1.21.1 (NeoForge)
 
 Welcome to the official mod repository for our private Minecraft server! Instead of sending `.jar` files manually every time we update, this repository keeps all 6 players synced to the exact same mod list automatically.
 
