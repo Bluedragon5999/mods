@@ -1,0 +1,53 @@
+name: Check for Duplicate Mods
+
+on:
+  push:
+    branches: [ "main", "testing" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  duplicate-mod-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository files
+        uses: actions/checkout@v4
+
+      - name: Scan .jar files for duplicate mod IDs
+        run: |
+          python3 -c '
+          import glob, zipfile, re, sys
+
+          seen = {}
+          duplicates = []
+
+          for jar in sorted(glob.glob("*.jar")):
+              mod_id = None
+              try:
+                  with zipfile.ZipFile(jar, "r") as z:
+                      for toml_path in ["META-INF/neoforge.mods.toml", "META-INF/mods.toml"]:
+                          if toml_path in z.namelist():
+                              content = z.read(toml_path).decode("utf-8", errors="ignore")
+                              match = re.search(r"^\s*modId\s*=\s*[\"\x27]([^\"\x27]+)[\"\x27]", content, re.M)
+                              if match:
+                                  mod_id = match.group(1)
+                                  break
+              except zipfile.BadZipFile:
+                  print(f"Warning: {jar} is not a valid zip/jar archive.")
+
+              if not mod_id:
+                  mod_id = re.split(r"[-_][0-9]", jar)[0].lower()
+
+              if mod_id in seen:
+                  duplicates.append((mod_id, seen[mod_id], jar))
+              else:
+                  seen[mod_id] = jar
+
+          if duplicates:
+              print("❌ DUPLICATE MODS DETECTED:")
+              for mod_id, first, second in duplicates:
+                  print(f"  - Mod ID [{mod_id}]: {first}  <-->  {second}")
+              sys.exit(1)
+          else:
+              print(f"✅ Success! Checked {len(seen)} unique mods with 0 duplicates.")
+          '
