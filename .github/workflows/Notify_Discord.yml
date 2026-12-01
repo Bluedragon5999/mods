@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Send update message to Discord
         env:
-          WEBHOOK_URL: ${{ secrets.Discord_Webhook_URL }}
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
           COMMIT_URL: ${{ github.event.head_commit.url }}
         run: |
