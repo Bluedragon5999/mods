@@ -1,8 +1,11 @@
-name: Notify Discord on Modpack Update
+nname: Notify Discord on Modpack Update
 
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - "**.jar"
+      - "**.jar.disabled"
 
 jobs:
   send-discord-alert:
