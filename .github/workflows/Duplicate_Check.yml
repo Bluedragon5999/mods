@@ -12,8 +12,29 @@ jobs:
     steps:
       - name: Check out repository files
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check if any .jar files were added or modified
+        id: jar_changes
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED_JARS=$(git diff --name-only --diff-filter=AM "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}" -- '*.jar')
+          else
+            CHANGED_JARS=$(git diff-tree --no-commit-id --name-only --diff-filter=AM -r "${{ github.sha }}" -- '*.jar')
+          fi
+
+          if [ -z "$CHANGED_JARS" ]; then
+            echo "has_jars=false" >> $GITHUB_OUTPUT
+            echo "⏭️ No new or modified .jar files detected. Skipping duplicate scan and passing check."
+          else
+            echo "has_jars=true" >> $GITHUB_OUTPUT
+            echo "🔍 Detected new/modified .jar files:"
+            echo "$CHANGED_JARS"
+          fi
 
       - name: Scan .jar files for duplicate mod IDs
+        if: steps.jar_changes.outputs.has_jars == 'true'
         run: |
           python3 -c '
           import glob, zipfile, re, sys
