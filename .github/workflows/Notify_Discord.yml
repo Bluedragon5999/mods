@@ -17,7 +17,28 @@ jobs:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
           COMMIT_URL: ${{ github.event.head_commit.url }}
         run: |
-          curl -H "Content-Type: application/json" \
-               -X POST \
-               -d "{\"content\": \"📦 **Modpack Updated!**\nPlease pull the latest version via **GitHub Desktop** before launching Minecraft.\n> **Changes:** $COMMIT_MSG\n> [View Commit on GitHub]($COMMIT_URL)\"}" \
-               "$WEBHOOK_URL"
+          python3 -c '
+          import os, json, urllib.request
+
+          webhook_url = os.environ["WEBHOOK_URL"]
+          commit_msg = os.environ["COMMIT_MSG"].strip()
+          commit_url = os.environ["COMMIT_URL"]
+
+          content = (
+              "📦 **Modpack Updated!**\n"
+              "Please pull the latest version via **GitHub Desktop** before launching Minecraft.\n"
+              f"> **Changes:** {commit_msg}\n"
+              f"> [View Commit on GitHub]({commit_url})"
+          )
+
+          payload = json.dumps({"content": content}).encode("utf-8")
+          req = urllib.request.Request(
+              webhook_url,
+              data=payload,
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "GitHub-Actions-Webhook"
+              }
+          )
+          urllib.request.urlopen(req)
+          '
