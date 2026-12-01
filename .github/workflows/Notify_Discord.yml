@@ -1,0 +1,20 @@
+name: Notify Discord on Modpack Update
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  send-discord-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send update message to Discord
+        env:
+          WEBHOOK_URL: ${{ secrets.Discord_Webhook_URL }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_URL: ${{ github.event.head_commit.url }}
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d "{\"content\": \"📦 **Modpack Updated!**\nPlease pull the latest version via **GitHub Desktop** before launching Minecraft.\n> **Changes:** $COMMIT_MSG\n> [View Commit on GitHub]($COMMIT_URL)\"}" \
+               "$WEBHOOK_URL"
