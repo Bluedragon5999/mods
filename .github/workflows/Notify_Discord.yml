@@ -1,4 +1,4 @@
-nname: Notify Discord on Modpack Update
+name: Notify Discord on Modpack Update
 
 on:
   push:
