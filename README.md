@@ -41,7 +41,6 @@ To keep our main world crash-free, new mods go through a two-stage pipeline befo
 | **`main`** | **Stable, server-approved mods.** Verified to launch and match the live server. | **All 6 players** |
 | **`testing`** | **Sandbox branch** for testing new mods, updates, and compatibility first. | **Server Admin** |
 
-* **Filtered Syncing:** Disabled mod files are excluded automatically via `.gitignore` so unused files never get distributed to players.
 
 ---
 
